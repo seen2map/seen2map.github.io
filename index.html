@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seen2Map: Generative 3D Scene Priors for Active Mapping.">
+  <meta name="keywords" content="Seen2Map, Active 3D Mapping, Next-Best-View, Generative 3D Scene Priors, Rectified Flow, Coverage">
+  <title>Seen2Map: Generative 3D Scene Priors for Active Mapping</title>
+
+  <!-- Fonts: the only external dependency (same families as the Nerfies template). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/index.css?v=20261206w">
+  <link rel="stylesheet" href="static/css/responsive.css?v=20261206w">
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- 01  Title and Authors                                                  -->
+<!-- ===================================================================== -->
+<header class="hero-header" id="top">
+  <div class="container narrow center">
+    <h1 class="project-title" data-bind="projectName">Seen2Map</h1>
+    <p class="paper-title" data-bind="fullTitle"></p>
+    <p class="venue" data-bind="venue" hidden></p>
+
+    <div class="authors" data-bind="authors"></div>
+    <div class="affiliations" data-bind="affiliations"></div>
+
+    <div class="link-buttons" data-bind="links">
+      <a class="btn" data-link="paper"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Paper</span></a>
+      <a class="btn" data-link="arxiv"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>arXiv</span></a>
+      <a class="btn" data-link="code"><svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Code</span></a>
+      <a class="btn" data-link="video"><svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Video</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================================================================== -->
+<!-- 02  Hero / Teaser                                                      -->
+<!-- ===================================================================== -->
+<section class="section teaser-section" id="teaser">
+  <div class="container wide">
+    <p class="tagline">Predict before observing. Explore with foresight.</p>
+    <div class="media-slot ratio-16x9 teaser-frame" data-media="teaser">
+      <!-- Placeholder: replaced automatically when media.teaser.video is set in config.js -->
+      <div class="teaser-placeholder">
+        <div class="teaser-panel">
+          <svg class="illus" data-illus="teaser-observe" viewBox="0 0 400 250" role="img" aria-label="Illustration: partially observed scene"></svg>
+          <div class="teaser-caption"><span class="stage">Observe</span><span class="stage-sub">Partial 3D Scene</span></div>
+        </div>
+        <div class="teaser-panel">
+          <svg class="illus" data-illus="teaser-predict" viewBox="0 0 400 250" role="img" aria-label="Illustration: predicted future observations"></svg>
+          <div class="teaser-caption"><span class="stage">Predict</span><span class="stage-sub">Future Candidate Observations</span></div>
+        </div>
+        <div class="teaser-panel">
+          <svg class="illus" data-illus="teaser-explore" viewBox="0 0 400 250" role="img" aria-label="Illustration: map expansion after next-best-view"></svg>
+          <div class="teaser-caption"><span class="stage">Explore</span><span class="stage-sub">Next-Best-View &amp; Map Expansion</span></div>
+        </div>
+      </div>
+      <span class="tag tag-overlay">Illustration · Teaser video coming soon</span>
+    </div>
+
+    <!-- Legend for the placeholder illustration; hidden automatically once a teaser video/image is set. -->
+    <div class="legend center" data-placeholder-legend="teaser">
+      <span class="legend-item"><i class="swatch observed"></i>Observed geometry</span>
+      <span class="legend-item"><i class="swatch predicted"></i>Predicted geometry</span>
+      <span class="legend-item"><i class="swatch newly"></i>Newly observed geometry</span>
+      <span class="legend-item"><i class="swatch unknown"></i>Unknown</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 03  TL;DR                                                              -->
+<!-- ===================================================================== -->
+<section class="section tldr-section" id="tldr">
+  <div class="container narrow">
+    <p class="tldr"><span class="tldr-label">TL;DR</span>
+      Seen2Map predicts future depth observations from partially observed 3D scenes and leverages these predictions to select informative viewpoints for active 3D mapping.</p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 04  Abstract                                                           -->
+<!-- ===================================================================== -->
+<section class="section" id="abstract">
+  <div class="container narrow">
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract">
+      <p>Active 3D mapping aims to reconstruct an unknown environment efficiently within a limited movement budget. Existing methods rely on deterministic occupancy predictors that smooth over ambiguous unseen geometry, requiring slow and exhaustive trajectory search to compensate for imprecise predictions during early exploration. We present <b>Seen2Map</b>, a framework that improves both exploration performance and efficiency by leveraging generative 3D scene priors for viewpoint selection. Instead of decoding dense 3D volumes for every candidate action, Seen2Map encodes the partial 3D map into a shared 3D latent representation and projects these features along candidate viewing frustums to generate only the visible surfaces relevant to coverage evaluation. By conditioning a rectified-flow model on current map visibility, our approach preserves verified free space and known surfaces while generating plausible 3D surfaces strictly within unobserved regions. Using these generated surfaces, our planner scores consecutive candidate viewpoints by their combined new coverage, selecting complementary moves without costly search. Experiments on indoor and outdoor benchmarks show that Seen2Map outperforms state-of-the-art methods with large gains in early exploration, higher final coverage, and substantially faster online planning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 06  Active 3D Mapping Results                                          -->
+<!-- ===================================================================== -->
+<section class="section" id="results" data-section="results">
+  <div class="container wide">
+    <h2 class="section-title">Active 3D Mapping</h2>
+    <p class="section-lead">Seen2Map explores both indoor rooms with complex structure and large-scale outdoor buildings.</p>
+
+    <div class="two-col">
+      <figure class="result-col">
+        <div class="col-head">
+          <h3 class="col-title">Indoor Exploration</h3>
+          <label class="select-wrap"><span class="visually-hidden">Select indoor scene</span>
+            <select data-gallery-select="indoor"></select>
+          </label>
+        </div>
+        <div class="media-slot ratio-4x3" data-media="indoor">
+          <svg class="illus" data-illus="indoor-result" viewBox="0 0 400 300" role="img" aria-label="Placeholder for indoor exploration video"></svg>
+          <span class="tag tag-overlay">Placeholder · Exploration video coming soon</span>
+        </div>
+        <figcaption>
+          <strong>Matterport3D (MP3D)</strong>
+          <span>Indoor active mapping &middot; Complex room structures</span>
+        </figcaption>
+      </figure>
+
+      <figure class="result-col">
+        <div class="col-head">
+          <h3 class="col-title">Outdoor Exploration</h3>
+          <label class="select-wrap"><span class="visually-hidden">Select outdoor scene</span>
+            <select data-gallery-select="outdoor"></select>
+          </label>
+        </div>
+        <div class="media-slot ratio-4x3" data-media="outdoor">
+          <svg class="illus" data-illus="outdoor-result" viewBox="0 0 400 300" role="img" aria-label="Placeholder for outdoor exploration video"></svg>
+          <span class="tag tag-overlay">Placeholder · Exploration video coming soon</span>
+        </div>
+        <figcaption>
+          <strong>MACARONS++</strong>
+          <span>Outdoor active mapping &middot; Large-scale building structures</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 07  Method Overview                                                    -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="method" data-section="method">
+  <div class="container wide">
+    <h2 class="section-title">Method Overview</h2>
+
+    <!-- Framework figure (paper Fig. 2), rendered from framework.pdf at 2560 px. -->
+    <figure class="framework">
+      <picture>
+        <source srcset="static/images/method/framework.webp" type="image/webp">
+        <img src="static/images/method/framework.png" width="2560" height="952" loading="lazy"
+             alt="Seen2Map framework: (a) frustum-guided 3D prior projection, (b) map-constrained flow matching, (c) joint-coverage generative replanning.">
+      </picture>
+    </figure>
+
+    <div class="stages">
+      <div class="stage-card stage-a">
+        <h3><span>(a)</span> Frustum-Guided 3D Prior Projection</h3>
+        <p>Encodes the partial TSDF map P<sub>t</sub> into a 3D latent representation &mu;<sub>t</sub> and projects rays from each candidate pose C<sub>i</sub> to extract a 3D prior F<sub>r</sub> and visibility cues G<sub>r</sub>.</p>
+      </div>
+      <div class="stage-card stage-b">
+        <h3><span>(b)</span> Map-Constrained Flow Matching</h3>
+        <p>Conditions a rectified-flow U-Net on C<sub>c</sub> to map K Gaussian noise samples over 10 Euler steps into K map-consistent first-surface depth predictions.</p>
+      </div>
+      <div class="stage-card stage-c">
+        <h3><span>(c)</span> Joint-Coverage Generative Replanning</h3>
+        <p>Evaluates two-step joint novel-surface coverage, executes the best first action c<sup>*</sup>, and updates the map to P<sub>t+1</sub> with the acquired real depth observation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 08  Future Observation Prediction                                      -->
+<!-- ===================================================================== -->
+<section class="section" id="prediction" data-section="prediction">
+  <div class="container wide">
+    <h2 class="section-title">Future Observation Prediction</h2>
+    <p class="section-lead">Given the partially observed scene and a candidate camera, Seen2Map predicts the depth that camera would observe.</p>
+
+    <div class="tabs center" role="tablist" data-tabs="prediction">
+      <button class="tab is-active" data-value="indoor" role="tab">Indoor</button>
+      <button class="tab" data-value="outdoor" role="tab">Outdoor</button>
+    </div>
+
+    <div class="case-chips" data-pred-cases></div>
+
+    <!-- Cells are filled by index.js from config.js → prediction. -->
+    <div class="pred-grid">
+      <div class="pred-head">Partial Scene</div>
+      <div class="pred-head">Candidate View</div>
+      <div class="pred-head">Predicted Depth</div>
+      <div class="pred-head">Ground Truth</div>
+    </div>
+
+    <div class="pred-foot">
+      <p class="pred-caption" data-pred-caption></p>
+      <div class="depth-legend" data-pred-legend></div>
+      <label class="pred-toggle"><input type="checkbox" data-pred-overlay> Highlight rays generated by the model</label>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 09  Next-Best-View Decision                                            -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="nbv" data-section="nbv">
+  <div class="container wide">
+    <h2 class="section-title">Looking Ahead: Predicting Before Planning</h2>
+    <p class="section-lead">Before moving, Seen2Map predicts what every candidate view would see. The planner scores each candidate by the new coverage it predicts, together with its best next view, and moves to the best one.</p>
+
+    <div class="tabs center" role="tablist" data-tabs="nbv-domain">
+      <button class="tab is-active" data-value="indoor" role="tab">Indoor</button>
+      <button class="tab" data-value="outdoor" role="tab">Outdoor</button>
+    </div>
+    <div class="case-chips" data-nbv-states></div>
+
+    <!-- Filled by index.js from static/js/nbv-data.js (generated by tools/build_nbv_data.py). -->
+    <div class="nbv-top">
+      <figure class="nbv-overview">
+        <div class="nbv-stage" data-nbv-stage></div>
+        <figcaption class="nbv-legend">
+          <span><i class="sw sw-observed"></i>Observed map</span>
+          <span><i class="sw sw-candidate"></i>Candidate view</span>
+          <span><i class="sw sw-new"></i>Predicted new surface</span>
+          <span data-nbv-next-legend hidden><i class="sw sw-next"></i>Best next view adds</span>
+        </figcaption>
+      </figure>
+      <div class="nbv-scores">
+        <div class="nbv-scores-head">Predicted coverage gain</div>
+        <div class="nbv-bars" data-nbv-bars></div>
+        <div class="nbv-bars-key"><span><i class="sw sw-score"></i>with best next view (used to choose)</span><span><i class="sw sw-one"></i>this view alone</span></div>
+        <label class="pred-toggle"><input type="checkbox" data-nbv-next> Show best next view</label>
+      </div>
+    </div>
+
+    <div class="nbv-views">
+      <figure><div class="pred-head">Predicted Depth &middot; <span data-nbv-label></span></div><div class="pred-cell" data-nbv-depth data-label="Predicted Depth"></div></figure>
+      <figure><div class="pred-head">Predicted New Coverage &middot; <span data-nbv-label></span></div><div class="pred-cell" data-nbv-novel data-label="Predicted New Coverage"></div></figure>
+    </div>
+    <div class="pred-foot">
+      <p class="pred-caption" data-nbv-caption></p>
+      <div class="depth-legend" data-nbv-legend></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 11  Quantitative Results                                               -->
+<!-- ===================================================================== -->
+<section class="section" id="quantitative" data-section="quantitative">
+  <div class="container wide">
+    <h2 class="section-title">Quantitative Results</h2>
+    <p class="section-lead">Seen2Map uncovers most of the scene early in exploration and reaches the highest final coverage on both outdoor and indoor benchmarks.</p>
+
+    <!-- Charts: static/js/charts.js, data static/js/quant-data.js (tools/build_quant_data.py). -->
+    <div class="q-toolbar">
+      <div class="tabs" role="tablist" data-tabs="q-dataset">
+        <button class="tab is-active" data-value="macarons_pp" role="tab">Macarons++ &middot; 6 scenes</button>
+        <button class="tab" data-value="mp3d" role="tab">MP3D &middot; 12 floors</button>
+      </div>
+      <label class="select-wrap"><span class="visually-hidden">Select scene</span>
+        <select data-q-scene></select>
+      </label>
+    </div>
+    <div class="chart-grid">
+      <figure class="chart">
+        <figcaption>Surface coverage</figcaption>
+        <svg data-q-chart="cov" viewBox="0 0 520 330" role="img" aria-label="Surface coverage over exploration steps"></svg>
+      </figure>
+      <figure class="chart">
+        <figcaption>Cumulative AUC@T</figcaption>
+        <svg data-q-chart="auc" viewBox="0 0 520 330" role="img" aria-label="Cumulative AUC over the exploration horizon"></svg>
+      </figure>
+    </div>
+    <div class="q-legend" data-q-legend></div>
+    <p class="q-note" data-q-note></p>
+
+    <div class="q-row2">
+      <figure class="chart">
+        <figcaption>
+          <span>Exploration quality vs. planning time</span>
+          <span class="tabs small" data-tabs="q-metric">
+            <button class="tab is-active" data-value="auc20">AUC@20</button>
+            <button class="tab" data-value="auc100">AUC@100</button>
+            <button class="tab" data-value="final">Final</button>
+          </span>
+        </figcaption>
+        <svg data-q-chart="lat" viewBox="0 0 520 330" role="img" aria-label="Exploration quality against median planning latency"></svg>
+        <p class="q-note">Bars: latency IQR and 95% CI over scenes.</p>
+      </figure>
+      <div class="q-stats">
+        <div class="q-stat"><b>2.4&times;</b><span>faster to reach 80% coverage<br><small>119 s vs. 283 s</small></span></div>
+        <div class="q-stat"><b>+44%</b><span>early-stage AUC@20<br><small>0.432 vs. 0.300</small></span></div>
+        <div class="q-stat"><b>16&times;</b><span>fewer candidate views per step<br><small>38 vs. 599</small></span></div>
+        <div class="q-stat"><b>1.6&times;</b><span>shorter step cycle<br><small>3.73 s vs. 5.95 s</small></span></div>
+        <p class="q-stats-foot">Seen2Map vs. MAGICIAN on Macarons++.</p>
+      </div>
+    </div>
+
+    <!-- Table 1 of the paper; data lives in config.js → resultsTable. -->
+    <h3 class="sub-title">Comparison with Prior Methods</h3>
+    <p class="scroll-hint">Swipe the table to see all columns &rarr;</p>
+    <div class="table-wrap">
+      <table class="results-table" data-bind="results-table"></table>
+    </div>
+    <p class="table-caption">
+      Results on 6 MACARONS++ scenes and 12 MP3D floors. <b>Bold</b>: best, <u>underlined</u>: second best.
+      <sup>&dagger;</sup>Adapted to our evaluation protocol.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 12  Interactive 3D Exploration (UI prototype)                          -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="interactive" data-section="interactive">
+  <div class="container wide">
+    <h2 class="section-title">Interactive 3D Exploration</h2>
+    <p class="section-lead">Replay a real Seen2Map episode in 3D. Drag to orbit, scroll or pinch to zoom, and step from the first view to the final one.</p>
+
+    <div class="viewer-toolbar">
+      <div class="tabs" data-tabs="viewer-domain">
+        <button class="tab is-active" data-value="indoor">Indoor</button>
+        <button class="tab" data-value="outdoor">Outdoor</button>
+      </div>
+      <label class="select-wrap"><span class="visually-hidden">Select scene</span>
+        <select id="viewer-scene"></select>
+      </label>
+    </div>
+
+    <div class="viewer" id="viewer">
+      <div class="viewer-hud">
+        <span data-x3d-step>Step 0</span>
+        <span data-x3d-cov></span>
+      </div>
+      <div class="viewer-msg" data-x3d-msg>Loading 3D scene&hellip;</div>
+    </div>
+
+    <div class="viewer-controls">
+      <button class="icon-btn" id="viewer-play" aria-label="Play">
+        <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <div class="x3d-slider">
+        <input type="range" min="0" max="150" value="0" step="1" id="viewer-slider" aria-label="Exploration step">
+        <div class="x3d-scale"><span>Step 0</span><span data-x3d-max>Final</span></div>
+      </div>
+    </div>
+
+    <div class="viewer-options">
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" data-layer="observed" checked><i class="swatch x3d-observed"></i>Observed Geometry</label>
+        <label class="toggle"><input type="checkbox" data-layer="predicted" checked><i class="swatch x3d-predicted"></i>Predicted Geometry</label>
+        <label class="toggle"><input type="checkbox" data-layer="trajectory" checked><i class="swatch x3d-trajectory"></i>Camera Trajectory</label>
+        <label class="toggle"><input type="checkbox" data-layer="gt"><i class="swatch x3d-gt"></i>Ground-truth surface</label>
+      </div>
+      <button class="btn btn-light" id="viewer-reset">Reset View</button>
+    </div>
+
+    <p class="x3d-note">Indoor episodes (Matterport3D) run for 150 steps and outdoor episodes (MACARONS++) for 100 steps. Predicted geometry is the surface Seen2Map predicts but has not observed yet, refreshed every 10 steps. Points are downsampled for the web; indoor ceilings are removed.</p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 13  Limitations (hidden by default; sections.limitations or ?dev=1)    -->
+<!-- ===================================================================== -->
+<section class="section dev-only" id="limitations" data-section="limitations">
+  <div class="container narrow">
+    <h2 class="section-title">Limitations and Future Directions</h2>
+    <div class="dev-banner">Internal draft section &middot; hidden on the public page. Topics below are slots, not confirmed findings.</div>
+    <ul class="plain-list">
+      <li><b>Failure cases</b> &middot; to be selected</li>
+      <li><b>Sparse observations</b> &middot; to be analysed</li>
+      <li><b>Geometry prediction errors</b> &middot; to be analysed</li>
+      <li><b>Candidate viewpoint ranking errors</b> &middot; to be analysed</li>
+      <li><b>Large-scale scenes</b> &middot; to be analysed</li>
+      <li><b>Future research directions</b> &middot; to be decided</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 14  BibTeX                                                             -->
+<!-- ===================================================================== -->
+<section class="section" id="bibtex">
+  <div class="container medium">
+    <h2 class="section-title left">BibTeX</h2>
+    <p class="coming-soon">Coming soon.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container medium center">
+    <p>This website is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+    <p>Layout adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page template</a>. Please keep this attribution if you reuse this page.</p>
+  </div>
+</footer>
+
+<script src="static/js/config.js?v=20261206w"></script>
+<script src="static/js/nbv-data.js?v=20261206w"></script>
+<script src="static/js/quant-data.js?v=20261206w"></script>
+<script src="static/js/charts.js?v=20261206w"></script>
+<script src="static/js/illustrations.js?v=20261206w"></script>
+<script src="static/js/index.js?v=20261206w"></script>
+<script type="module" src="static/js/explore3d.js?v=20261206w"></script>
+</body>
+</html>

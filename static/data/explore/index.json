@@ -1,0 +1,48 @@
+{
+ "indoor": [
+  {
+   "id": "scene_1",
+   "dataset": "MP3D",
+   "scene_name": "oLBMN L1",
+   "steps": 150,
+   "final_coverage": 0.9635
+  },
+  {
+   "id": "scene_2",
+   "dataset": "MP3D",
+   "scene_name": "oLBMN L2",
+   "steps": 150,
+   "final_coverage": 0.9105
+  },
+  {
+   "id": "scene_3",
+   "dataset": "MP3D",
+   "scene_name": "TbHJr L1",
+   "steps": 150,
+   "final_coverage": 0.8022
+  }
+ ],
+ "outdoor": [
+  {
+   "id": "scene_1",
+   "dataset": "MACARONS++",
+   "scene_name": "Neuschwanstein Castle",
+   "steps": 100,
+   "final_coverage": 0.9347
+  },
+  {
+   "id": "scene_2",
+   "dataset": "MACARONS++",
+   "scene_name": "Eiffel Tower",
+   "steps": 100,
+   "final_coverage": 0.9455
+  },
+  {
+   "id": "scene_3",
+   "dataset": "MACARONS++",
+   "scene_name": "Manhattan Bridge",
+   "steps": 100,
+   "final_coverage": 0.9598
+  }
+ ]
+}

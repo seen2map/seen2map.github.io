@@ -1,0 +1,84 @@
+/* Seen2Map project page — tablet and mobile adjustments. */
+
+@media (max-width: 1024px) {
+  :root { --section-pad: 60px; }
+}
+
+@media (max-width: 768px) {
+  :root { --section-pad: 48px; --gutter: 16px; }
+  body { font-size: 16px; }
+
+  .hero-header { padding: 52px 0 24px; }
+  .project-title { font-size: 2.9rem; }
+  .paper-title { font-size: 1.3rem; }
+  .authors { font-size: 1.04rem; margin-top: 22px; }
+  .author, .affil { margin: 0 7px; }
+  .affil { white-space: normal; }
+  .btn { height: 38px; padding: 0 14px; font-size: 0.92rem; }
+
+  .section-title { font-size: 1.55rem; }
+  .sub-title { font-size: 1.2rem; }
+  .col-title { font-size: 1.1rem; white-space: nowrap; }
+  .col-head .select-wrap select { font-size: 0.85rem; padding: 6px 30px 6px 12px; background-position: right 11px center; }
+  .tagline { font-size: 1.2rem; }
+  .tldr { font-size: 1.04rem; }
+  .abstract { text-align: left; }
+
+  /* Teaser: stack the three stages vertically */
+  .teaser-frame.ratio-16x9 { aspect-ratio: auto; }
+  .teaser-placeholder { position: relative; grid-template-columns: 1fr; }
+  .teaser-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+  .teaser-panel:last-child { border-bottom: 0; }
+  .teaser-panel svg { aspect-ratio: 400 / 250; padding: 12% 8% 2%; height: auto; flex: none; }
+  .teaser-caption { padding: 8px 8px 12px; }
+
+  .two-col { grid-template-columns: 1fr; gap: 28px; }
+  .chart-grid, .q-row2 { grid-template-columns: 1fr; gap: 16px; }
+  .chart { padding: 12px 10px 8px; }
+  .q-toolbar { justify-content: center; }
+  .q-stat { padding: 14px 14px; }
+  .q-stat b { font-size: 1.8rem; }
+  .q-grid text, .q-axis-title { font-size: 17px; }
+  .q-early text, .q-better text { font-size: 15px; }
+  .q-ptlabel { font-size: 14px; }
+  [data-q-chart="lat"] .q-grid text { font-size: 14px; }
+  .q-ptlabel.strong { font-size: 15px; }
+  .three-col, .stages { grid-template-columns: 1fr; gap: 16px; }
+  .pred-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pred-head { display: none; }
+  .pred-foot { flex-direction: column; align-items: stretch; }
+  .pred-caption { flex: none; }
+  .dl-bar { flex: 1 1 100%; width: auto; }
+  .case-chips { gap: 6px; }
+  .chip { font-size: 0.8rem; padding: 4px 11px; }
+  .pred-cell::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2px 4px;
+  }
+
+  .scroll-hint { display: block; }
+  .nbv-top, .nbv-views { grid-template-columns: 1fr; gap: 16px; }
+
+  .step-ticks button { font-size: 0.7rem; }
+
+  .viewer-toolbar { flex-direction: column; align-items: stretch; }
+  .viewer-toolbar .tabs { align-self: center; }
+  .select-wrap select { width: 100%; }
+  .viewer-options { flex-direction: column; align-items: stretch; }
+  .viewer-options .btn { align-self: flex-end; }
+  .viewer { aspect-ratio: 4 / 3; }
+  .toggles { gap: 6px 16px; }
+  .toggle { font-size: 0.88rem; }
+}
+
+@media (max-width: 420px) {
+  .project-title { font-size: 2.4rem; }
+  .link-buttons { gap: 8px; }
+  .tag-overlay { font-size: 0.66rem; top: 8px; left: 8px; }
+}

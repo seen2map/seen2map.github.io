@@ -1,0 +1,9 @@
+# Raw source folders kept locally (generation reports contain internal server paths).
+# The web-ready copies live under static/.
+_source/
+
+# Internal planning notes, AI prompts and review screenshots: kept locally, not published.
+docs/
+IMPLEMENTATION_REPORT.md
+ASSET_MANIFEST.md
+WEBSITE_DESIGN.md
