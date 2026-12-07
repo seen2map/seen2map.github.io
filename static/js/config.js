@@ -22,17 +22,13 @@ window.SEEN2MAP_CONFIG = {
     // Authors: { name, url, affiliations: [index into `affiliations`, 1-based],
     //            equal: bool (equal contribution, "*"),
     //            corresponding: bool (envelope icon), email: "" (envelope becomes a mailto link) }
-    // Authors and affiliations are hidden while the paper is under review.
-    // To show them again, restore the commented entries below.
     authors: [
-      // { name: "Jiahui Zhang", url: "", affiliations: [1] },
-      // { name: "Feng Qiao", url: "", affiliations: [2] },
-      // { name: "M. Usman Rafique", url: "", affiliations: [3] },
-      // { name: "Yu Zhang", url: "", affiliations: [1], corresponding: true, email: "" },
+      { name: "Jiahui Zhang", url: "", affiliations: [1] },
+      { name: "Feng Qiao", url: "", affiliations: [2] },
+      { name: "M. Usman Rafique", url: "", affiliations: [3] },
+      { name: "Yu Zhang", url: "", affiliations: [1], corresponding: true, email: "" },
     ],
-    affiliations: [
-      // "Boise State University", "Washington University in St. Louis", "Zoox, Inc.",
-    ],
+    affiliations: ["Boise State University", "Washington University in St. Louis", "Zoox, Inc."],
     // Set to true while the author list above is still a placeholder.
     authorsArePlaceholder: false,
   },
