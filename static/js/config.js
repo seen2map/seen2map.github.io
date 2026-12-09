@@ -34,8 +34,9 @@ window.SEEN2MAP_CONFIG = {
   },
 
   links: {
+    // Paper, Code and Video buttons are commented out in index.html until they exist.
     paper: "", // e.g. "static/paper/seen2map.pdf"
-    arxiv: "", // e.g. "https://arxiv.org/abs/xxxx.xxxxx"
+    arxiv: "https://arxiv.org/abs/2612.12324",
     code: "", // e.g. "https://github.com/<org>/<repo>"
     video: "", // e.g. "https://www.youtube.com/watch?v=..."
   },

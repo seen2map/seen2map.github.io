@@ -13,8 +13,8 @@
   <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,700&display=swap" rel="stylesheet">
 
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/css/index.css?v=20261207a">
-  <link rel="stylesheet" href="static/css/responsive.css?v=20261207a">
+  <link rel="stylesheet" href="static/css/index.css?v=20261208a">
+  <link rel="stylesheet" href="static/css/responsive.css?v=20261208a">
 </head>
 <body>
 
@@ -31,10 +31,10 @@
     <div class="affiliations" data-bind="affiliations"></div>
 
     <div class="link-buttons" data-bind="links">
-      <a class="btn" data-link="paper"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Paper</span></a>
+      <!-- <a class="btn" data-link="paper"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Paper</span></a> -->
       <a class="btn" data-link="arxiv"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>arXiv</span></a>
-      <a class="btn" data-link="code"><svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Code</span></a>
-      <a class="btn" data-link="video"><svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Video</span></a>
+      <!-- <a class="btn" data-link="code"><svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Code</span></a> -->
+      <!-- <a class="btn" data-link="video"><svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Video</span></a> -->
     </div>
   </div>
 </header>
@@ -394,7 +394,18 @@
 <section class="section" id="bibtex">
   <div class="container medium">
     <h2 class="section-title left">BibTeX</h2>
-    <p class="coming-soon">Coming soon.</p>
+    <div class="bibtex-block">
+      <button type="button" class="copy-btn" data-copy="bibtex-code">Copy</button>
+      <pre><code id="bibtex-code">@misc{zhang2026seen2mapgenerative3dscene,
+  title={Seen2Map: Generative 3D Scene Priors for Active Mapping},
+  author={Jiahui Zhang and Feng Qiao and M. Usman Rafique and Yu Zhang},
+  year={2026},
+  eprint={2612.12324},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.12324},
+}</code></pre>
+    </div>
   </div>
 </section>
 
@@ -407,12 +418,12 @@
   </div>
 </footer>
 
-<script src="static/js/config.js?v=20261207a"></script>
-<script src="static/js/nbv-data.js?v=20261207a"></script>
-<script src="static/js/quant-data.js?v=20261207a"></script>
-<script src="static/js/charts.js?v=20261207a"></script>
-<script src="static/js/illustrations.js?v=20261207a"></script>
-<script src="static/js/index.js?v=20261207a"></script>
-<script type="module" src="static/js/explore3d.js?v=20261207a"></script>
+<script src="static/js/config.js?v=20261208a"></script>
+<script src="static/js/nbv-data.js?v=20261208a"></script>
+<script src="static/js/quant-data.js?v=20261208a"></script>
+<script src="static/js/charts.js?v=20261208a"></script>
+<script src="static/js/illustrations.js?v=20261208a"></script>
+<script src="static/js/index.js?v=20261208a"></script>
+<script type="module" src="static/js/explore3d.js?v=20261208a"></script>
 </body>
 </html>

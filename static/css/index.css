@@ -962,3 +962,30 @@ a.corr:hover { color: var(--c-observed); }
   color: var(--muted);
 }
 .footer p { margin: 4px 0; }
+
+/* ---------------------------------------------------------- bibtex */
+.bibtex-block { position: relative; }
+.bibtex-block pre {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--ink); }

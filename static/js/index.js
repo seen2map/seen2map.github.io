@@ -391,6 +391,20 @@
     table.innerHTML = head + body;
   }
 
+  // ----------------------------------------------------------- bibtex
+  function setupCopy() {
+    $$("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+        const done = function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+      });
+    });
+  }
+
   // -------------------------------------------------------------- init
   document.addEventListener("DOMContentLoaded", function () {
     applySectionVisibility();
@@ -401,5 +415,6 @@
     setupNBV();
     renderResultsTable();
     applyMedia();
+    setupCopy();
   });
 })();
